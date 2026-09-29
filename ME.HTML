@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head><title>Q38 - Q43</title></head>
+<body>
+
+<h2>Q38 - Result Checker</h2>
+<input id="name" placeholder="Student Name">
+<input id="math" type="number" placeholder="Maths">
+<input id="eng" type="number" placeholder="English">
+<input id="phy" type="number" placeholder="Physics">
+<button onclick="checkResult()">Check Result</button>
+<p id="output"></p>
+<script>
+function checkResult(){
+let m=+math.value,e=+eng.value,p=+phy.value,total=m+e+p,avg=total/3;
+let grade=avg>=70?"Excellent":avg>=60?"Very Good":avg>=50?"Good":avg>=40?"Pass":"Fail";
+let status=avg>=50?"Pass":"Fail";
+output.innerHTML=`Total: ${total}<br>Average: ${avg.toFixed(2)}<br>Grade: ${grade}<br>Status: ${status}`;
+}
+</script>
+<hr>
+
+<h2>Q39 - Calculator</h2>
+<input id="num1" type="number" placeholder="First">
+<input id="num2" type="number" placeholder="Second">
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button>
+<button onclick="calc('/')">/</button>
+<h3 id="ans"></h3>
+<script>
+function calc(op){
+let a=+num1.value,b=+num2.value,r;
+if(op=='+')r=a+b; if(op=='-')r=a-b; if(op=='*')r=a*b; if(op=='/')r=a/b;
+ans.innerText="Result: "+r;
+}
+</script>
+<hr>
+
+<h2>Q40 - Login Form</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+<script>
+function login(){
+if(email.value==""||password.value=="")msg.innerText="Fill all fields";
+else{msg.style.color="green";msg.innerText="Login Successful";}
+}
+</script>
+<hr>
+
+<h2>Q41 - Age Checker</h2>
+<input id="age" type="number" placeholder="Enter age">
+<button onclick="checkAge()">Check</button>
+<p id="res"></p>
+<script>
+function checkAge(){
+if(age.value=="")res.innerText="Enter age";
+else if(age.value>=18)res.innerText="Eligible to vote";
+else res.innerText="Not eligible";
+}
+</script>
+<hr>
+
+<h2>Q42 - Registration</h2>
+<input id="fullname" placeholder="Full Name"><br><br>
+<input id="email2" type="email" placeholder="Email"><br><br>
+<input id="phone" placeholder="Phone"><br><br>
+Gender: <input type="radio" name="g">Male <input type="radio" name="g">Female<br><br>
+<input type="date"><br><br>
+<select><option>Computer Science</option></select><br><br>
+<input id="pass" type="password" placeholder="Password"><br><br>
+<input id="cpass" type="password" placeholder="Confirm Password"><br><br>
+<button onclick="validate()">Register</button>
+<p id="err"></p>
+<script>
+function validate(){
+if(fullname.value==""||pass.value==""){err.innerText="All fields required";return;}
+if(pass.value!=cpass.value){err.innerText="Passwords do not match";return;}
+alert("Registration Successful");
+}
+</script>
+<hr>
+
+<h2>Q43 - To-Do List</h2>
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+<script>
+function addTask(){
+if(task.value=="")return alert("Enter task");
+let li=document.createElement("li");
+li.innerHTML=`${task.value} <button onclick="this.parentElement.remove()">Delete</button> <button onclick="this.parentElement.style.textDecoration='line-through'">Done</button>`;
+list.appendChild(li);task.value="";
+}
+</script>
+
+</body>
+</html>

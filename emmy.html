@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Score Checker</title>
+<style>
+ body{font-family:Arial; background:#111; color:#fff; margin:0; padding:15px;}
+ h1{text-align:center; color:#4f46e5;}
+ .box{background:#1e1e1e; padding:15px; border-radius:10px; max-width:1000px; margin:auto;}
+ table{width:100%; border-collapse:collapse; margin-top:15px; font-size:14px;}
+ th,td{border:1px solid #333; padding:8px; text-align:center;}
+ th{background:#4f46e5; color:white;}
+ tr:nth-child(even){background:#222;}
+ .pass{color:#00ff88; font-weight:bold;}
+ .fail{color:#ff4d4d; font-weight:bold;}
+ select, button{padding:8px 12px; margin:5px; border-radius:5px; border:none;}
+ button{background:#4f46e5; color:white; cursor:pointer;}
+ #result{margin-top:15px; background:#222; padding:10px; border-radius:8px; min-height:100px;}
+</style>
+</head>
+<body>
+
+<h1>Student Score Checker</h1>
+<div class="box">
+<label>Select Question:</label>
+<select id="question">
+ <option value="1">1. Passed Maths (50+)</option>
+ <option value="2">2. Passed all three subjects</option>
+ <option value="3">3. Failed any subject</option>
+ <option value="4">4. Scored 80+ in Maths</option>
+ <option value="5">5. Scored 70+ in English</option>
+ <option value="6">6. Scored 90+ in any subject</option>
+ <option value="7">7. Scored below 40 in any subject</option>
+ <option value="8">8. Passed Physics but failed Maths</option>
+ <option value="9">9. Passed Maths and English</option>
+ <option value="10">10. Passed all + 80+ in one subject</option>
+</select>
+<button onclick="check()">Check</button>
+<button onclick="showAll()">Show All Table</button>
+
+<table id="table">
+<thead>
+<tr>
+<th>S/N</th><th>Name</th><th>Maths</th><th>English</th><th>Physics</th><th>Status</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+
+<div id="result">Select a question and click Check</div>
+</div>
+
+<script>
+const students = [
+ {id:1, name:"Adewale", maths:75, english:68, physics:82},
+ {id:2, name:"Chidinma", maths:45, english:72, physics:61},
+ {id:3, name:"Ibrahim", maths:88, english:91, physics:79},
+ {id:4, name:"Esther", maths:52, english:48, physics:55},
+ {id:5, name:"Daniel", maths:34, english:67, physics:41},
+ {id:6, name:"Favour", maths:69, english:73, physics:85},
+ {id:7, name:"Michael", maths:90, english:84, physics:92},
+ {id:8, name:"Grace", maths:47, english:39, physics:51},
+ {id:9, name:"Samuel", maths:63, english:58, physics:44},
+ {id:10, name:"Deborah", maths:81, english:76, physics:70}
+];
+
+function showAll(){
+ let tbody = document.getElementById("tbody");
+ tbody.innerHTML = "";
+ students.forEach(s=>{
+   tbody.innerHTML += `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.maths}</td><td>${s.english}</td><td>${s.physics}</td><td>-</td></tr>`;
+ });
+ document.getElementById("result").innerHTML = "Showing all students from your picture";
+}
+
+function check(){
+ let q = document.getElementById("question").value;
+ let tbody = document.getElementById("tbody");
+ let resultDiv = document.getElementById("result");
+ tbody.innerHTML = "";
+ resultDiv.innerHTML = "";
+ let count = 0;
+
+ students.forEach(s=>{
+   let passed = false;
+   let text = "";
+
+   // 1
+   if(q==1){
+     if(s.maths >= 50){ passed=true; text="Passed Maths"; } else { text="Failed Maths"; }
+   }
+   // 2
+   if(q==2){
+     if(s.maths>=50 && s.english>=50 && s.physics>=50){ passed=true; text="Passed all three"; } else { text="Did not pass all"; }
+   }
+   // 3
+   if(q==3){
+     if(s.maths<50 || s.english<50 || s.physics<50){ passed=true; text="Failed at least one"; } else { text="Passed all"; }
+   }
+   // 4
+   if(q==4){
+     if(s.maths>=80){ passed=true; text="80+ in Maths"; } else { text="No 80+"; }
+   }
+   // 5
+   if(q==5){
+     if(s.english>=70){ passed=true; text="70+ in English"; } else { text="No 70+"; }
+   }
+   // 6
+   if(q==6){
+     if(s.maths>=90 || s.english>=90 || s.physics>=90){ passed=true; text="90+ in one subject"; } else { text="No 90+"; }
+   }
+   // 7
+   if(q==7){
+     if(s.maths<40 || s.english<40 || s.physics<40){ passed=true; text="Below 40"; } else { text="No score below 40"; }
+   }
+   // 8
+   if(q==8){
+     if(s.physics>=50 && s.maths<50){ passed=true; text="Passed Physics, Failed Maths"; } else { text="No"; }
+   }
+   // 9
+   if(q==9){
+     if(s.maths>=50 && s.english>=50){ passed=true; text="Passed Maths & English"; } else { text="Did not pass both"; }
+   }
+   // 10
+   if(q==10){
+     if(s.maths>=50 && s.english>=50 && s.physics>=50){
+       if(s.maths>=80 || s.english>=80 || s.physics>=80){ passed=true; text="Passed all + 80+"; } else { text="Passed all but no 80+"; }
+     } else { text="Did not pass all"; }
+   }
+
+   if(passed) count++;
+   let cls = passed ? "pass" : "fail";
+   tbody.innerHTML += `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.maths}</td><td>${s.english}</td><td>${s.physics}</td><td class="${cls}">${text}</td></tr>`;
+ });
+
+ resultDiv.innerHTML = `<b>Result:</b> ${count} students matched this condition.`;
+}
+
+showAll();
+</script>
+</body>
+</html>
